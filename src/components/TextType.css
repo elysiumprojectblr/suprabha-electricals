@@ -1,0 +1,55 @@
+.text-type {
+  position: relative;
+  display: inline;
+  line-height: 1.25;
+  color: red; /* TEXT IS VISIBLE */
+
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.text-type__content {
+  position: relative;
+  z-index: 2; /* TEXT ALWAYS ON TOP */
+}
+
+/* underline highlight BEHIND text */
+.text-type__bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.1em;
+
+  height: 0.3em;
+
+  background: linear-gradient(
+    90deg,
+    rgba(37, 99, 235, 0.9),
+    rgba(37, 99, 235, 0.6)
+  );
+
+  border-radius: 0.15em;
+
+  transform-origin: left center;
+  transform: scaleX(0);
+
+  z-index: 1; /* BELOW TEXT */
+}
+
+.typed-text::after {
+  content: "|";
+  margin-left: 2px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%,
+  50%,
+  100% {
+    opacity: 1;
+  }
+  25%,
+  75% {
+    opacity: 0;
+  }
+}
