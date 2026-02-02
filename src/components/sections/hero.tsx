@@ -4,7 +4,7 @@ import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import LogoLoop from "../LogoLoop";
+import LogoLoop from "@/components/LogoLoop";
 import { TypeAnimation } from "react-type-animation";
 import { useRef } from "react";
 
