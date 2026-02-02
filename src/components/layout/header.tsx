@@ -15,6 +15,8 @@ import { ThemeToggle } from "../theme-toggle";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 import Image from "next/image";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
 
 const navLinks = [
   { href: "#home", label: "Home" },
@@ -25,27 +27,44 @@ const navLinks = [
 ];
 
 export function Header() {
+  const brandBarRef = useRef<HTMLAnchorElement | null>(null);
+
   const [isSheetOpen, setIsSheetOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [isNavExpanded, setIsNavExpanded] = useState(false);
 
   const hasAutoExpanded = useRef(false);
   const isMobile = useIsMobile();
 
-  /* -------------------- SCROLL -------------------- */
+  useGSAP(() => {
+    if (!brandBarRef.current) return;
+
+    gsap.fromTo(
+      brandBarRef.current,
+      {
+        opacity: 0,
+        scaleX: 0.85,
+        transformOrigin: "center center",
+      },
+      {
+        opacity: 1,
+        scaleX: 1,
+        duration: 0.6,
+        ease: "power3.out",
+        delay: 0.15,
+      }
+    );
+  }, []);
+
+  /* -------------------- SCROLL (ONLY FOR FLOATING NAV) -------------------- */
   useEffect(() => {
     const handleScroll = () => {
-      const scrolled = window.scrollY > 50;
-      setIsScrolled(scrolled);
-
-      if (scrolled && !hasAutoExpanded.current && !isMobile) {
+      if (window.scrollY > 50 && !hasAutoExpanded.current && !isMobile) {
         setIsNavExpanded(true);
         hasAutoExpanded.current = true;
       }
     };
 
-    handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, [isMobile]);
@@ -75,53 +94,38 @@ export function Header() {
 
   return (
     <>
-      {/* -------------------- HEADER LOGO -------------------- */}
-      <header className="fixed top-0 left-0 z-50 w-full px-4 pt-4 pointer-events-none">
-        <Link
-          href="#home"
-          className={cn(
-            "pointer-events-auto inline-flex items-center gap-3 rounded-full px-3 py-2 transition-all duration-300",
-            isScrolled || isMobile ? "bg-transparent" : "bg-black dark:bg-white"
-          )}
-        >
-          <div
-            className={cn(
-              "flex items-center justify-center rounded-full transition-all",
-              isScrolled || isMobile
-                ? "bg-white dark:bg-black h-10 w-10"
-                : "h-12 w-12"
-            )}
+      {/* ==================== TOP OPTICAL ALIGNMENT RAIL ==================== */}
+      <header className="fixed top-4 inset-x-0 z-50 px-6">
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center">
+          {/* LEFT SPACER (balances ThemeToggle width) */}
+          <div />
+
+          {/* CENTER: BRAND BAR */}
+          <Link
+            ref={brandBarRef}
+            href="#home"
+            className="flex items-center gap-3 rounded-full
+                 border bg-background/80 backdrop-blur-md
+                 px-6 py-2 shadow-md justify-self-center"
           >
             <Image
               src="/logo.png"
-              alt="Suprabha Electricals Logo"
-              width={48}
-              height={48}
-              className={cn(
-                "object-contain transition-transform duration-300",
-                isScrolled || isMobile ? "scale-110" : "scale-125"
-              )}
+              alt="Suprabha Electricals"
+              width={36}
+              height={36}
               priority
             />
+            <span className="text-sm sm:text-base font-semibold tracking-wide whitespace-nowrap">
+              Suprabha Electricals
+            </span>
+          </Link>
+
+          {/* RIGHT: THEME TOGGLE */}
+          <div className="hidden md:flex justify-self-end">
+            <ThemeToggle />
           </div>
-
-          <h1
-            className={cn(
-              "text-lg font-bold whitespace-nowrap transition-all duration-300",
-              isScrolled || isMobile
-                ? "opacity-0 w-0 overflow-hidden"
-                : "opacity-100 text-white dark:text-black"
-            )}
-          >
-            Suprabha Electricals
-          </h1>
-        </Link>
+        </div>
       </header>
-
-      {/* -------------------- THEME TOGGLE (DESKTOP) -------------------- */}
-      <div className="fixed top-6 right-8 z-50 hidden md:flex">
-        <ThemeToggle />
-      </div>
 
       {/* -------------------- MOBILE MENU -------------------- */}
       <div className="md:hidden fixed top-4 right-4 z-50">
@@ -177,7 +181,7 @@ export function Header() {
         </Sheet>
       </div>
 
-      {/* -------------------- FLOATING NAV (DESKTOP) -------------------- */}
+      {/* -------------------- FLOATING NAV (UNCHANGED) -------------------- */}
       <div className="hidden md:flex fixed bottom-8 left-1/2 -translate-x-1/2 z-50">
         <nav
           className={cn(
@@ -233,13 +237,11 @@ export function Header() {
           >
             {isNavExpanded ? (
               <>
-                Collapse
-                <ChevronRight className="h-4 w-4" />
+                Collapse <ChevronRight className="h-4 w-4" />
               </>
             ) : (
               <>
-                <ChevronLeft className="h-4 w-4" />
-                Expand
+                <ChevronLeft className="h-4 w-4" /> Expand
               </>
             )}
           </Button>

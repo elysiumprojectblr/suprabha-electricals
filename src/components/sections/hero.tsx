@@ -4,6 +4,8 @@ import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import LogoLoop from "../LogoLoop";
+import { TypeAnimation } from "react-type-animation";
 import { useRef } from "react";
 
 /* ---------------- VENDORS ---------------- */
@@ -13,9 +15,54 @@ const VENDORS = [
   { id: "IISc", name: "IISc", src: "/vendors/iisc.jpg" },
   { id: "RBI", name: "RBI", src: "/vendors/rbi.jpg" },
   { id: "HOS", name: "Hospitals", src: "/vendors/stmarthas.jpg" },
+  { id: "ARV", name: "BEL", src: "/vendors/arvind.png" },
+
+  { id: "AMD", name: "Atomic Energy (AMD)", src: "/vendors/amd.jpg" },
+  { id: "BSF", name: "BSF", src: "/vendors/bsf.jpg" },
+  { id: "CPRI", name: "CPRI", src: "/vendors/cpri.jpg" },
+  { id: "GSI", name: "GSI", src: "/vendors/gsi.jpg" },
+  { id: "NAL", name: "NAL", src: "/vendors/nal.png" },
+  { id: "NIRM", name: "NIRM", src: "/vendors/nirm.jpg" },
+  { id: "RIT", name: "Rittal India", src: "/vendors/rittal.jpg" },
+  { id: "YMCA", name: "YMCA", src: "/vendors/ymca.png" },
+
+  { id: "CII", name: "CII", src: "/vendors/cii.png" },
+  { id: "CSB", name: "Central Silk Board", src: "/vendors/csb.png" },
+  { id: "HCG", name: "HCG", src: "/vendors/hcg.png" },
+  { id: "HIL", name: "Hilti India", src: "/vendors/hilti.png" },
+  { id: "HOSM", name: "Hosmat Hospital", src: "/vendors/hosmat.png" },
+  { id: "JNV", name: "JNV", src: "/vendors/jnv.png" },
+  { id: "NDDB", name: "NDDB", src: "/vendors/nddb.jpg" },
+  { id: "NDRF", name: "NDRF", src: "/vendors/ndrf.png" },
+  { id: "NDRI", name: "NDRI", src: "/vendors/ndri.png" },
+  { id: "NISS", name: "Indo Nissin", src: "/vendors/nissin.png" },
+  { id: "NITK", name: "NITK", src: "/vendors/nitk.png" },
+  { id: "NIUM", name: "NIUM", src: "/vendors/nium.jpg" },
+  { id: "UNION", name: "Union Bank", src: "/vendors/union.jpg" },
+
+  { id: "CMTI", name: "CMTI Bangalore", src: "/vendors/cmti.png" },
+  {
+    id: "CUG",
+    name: "Central University of Gulbarga",
+    src: "/vendors/cug.png",
+  },
+  { id: "ESIC", name: "ESIC", src: "/vendors/esic.jpg" },
+  {
+    id: "IIA",
+    name: "Indian Institute of Astrophysics",
+    src: "/vendors/iia.png",
+  },
+  { id: "IIHR", name: "IIHR", src: "/vendors/iihr.jpg" },
+  { id: "ITBP", name: "ITBP", src: "/vendors/itbp.jpg" },
+  { id: "KVS", name: "Kendriya Vidyalaya", src: "/vendors/kv.jpg" },
+  { id: "NIANP", name: "NIANP", src: "/vendors/nianp.jpg" },
+  { id: "PIB", name: "PIB", src: "/vendors/pib.jpg" },
+  { id: "SHAN", name: "Shanthi Hospital", src: "/vendors/shanthi.jpg" },
+  { id: "VSP", name: "Vizag Steel Plant", src: "/vendors/vizag-steel.png" },
+  { id: "XRX", name: "Xerox India", src: "/vendors/xerox.png" },
 ];
 
-/* ---------------- COUNTERS (MANDATORY) ---------------- */
+/* ---------------- COUNTERS ---------------- */
 const COUNTERS = [
   { label: "Years of Experience", value: 25, suffix: "+" },
   { label: "Government Projects", value: 100, suffix: "+" },
@@ -31,6 +78,7 @@ export function Hero() {
 
   useGSAP(
     () => {
+      /* ---------------- ENTRY ANIMATION ---------------- */
       gsap.fromTo(
         ".hero-animate",
         { opacity: 0, y: 18 },
@@ -43,23 +91,27 @@ export function Hero() {
         }
       );
 
-      gsap.utils.toArray<HTMLElement>(".hero-counter").forEach((el) => {
-        const target = Number(el.dataset.value);
-        const suffix = el.dataset.suffix || "";
+      /* ---------------- COUNTER UP ---------------- */
+      gsap.utils.toArray<HTMLElement>(".hero-counter").forEach((counter) => {
+        const value = Number(counter.dataset.value);
+        const suffix = counter.dataset.suffix ?? "";
 
         gsap.fromTo(
-          el,
+          counter,
           { innerText: 0 },
           {
-            innerText: target,
-            duration: 2.4,
-            ease: "power4.out",
+            innerText: value,
+            duration: 2,
+            ease: "power1.out",
             snap: { innerText: 1 },
-            onUpdate() {
-              el.innerText = Math.round(Number(el.innerText)) + suffix;
+            scrollTrigger: {
+              trigger: counter,
+              start: "top 85%",
+              once: true,
             },
-            onComplete() {
-              el.innerText = target + suffix;
+            onUpdate: function () {
+              counter.innerText =
+                Math.floor(Number(counter.innerText)) + suffix;
             },
           }
         );
@@ -91,26 +143,48 @@ export function Hero() {
       {/* Content */}
       <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6">
         <div className="space-y-10 sm:space-y-14 text-center">
-          {/* Badge */}
-          <div className="hero-animate inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-2 text-[11px] sm:text-sm font-semibold text-primary">
-            Government Super Grade Licensed Electrical Contractor · Karnataka
-          </div>
-
           {/* Heading */}
           <h1 className="hero-animate text-2xl sm:text-4xl md:text-5xl font-headline font-bold text-white leading-tight">
-            Delivering Electrical Infrastructure
+            Delivering Electrical Infrastructure for
             <br className="hidden sm:block" />
-            <span className="text-primary">for Government & Public Sector</span>
+            <TypeAnimation
+              sequence={[
+                "Central Government",
+                2200,
+                "",
+                900,
+                "Hospitals",
+                2200,
+                "",
+                900,
+                "Industrial Sector",
+                2200,
+                "",
+                900,
+                "Private & Public Sector",
+                2200,
+                "",
+                900,
+              ]}
+              speed={25}
+              deletionSpeed={10}
+              repeat={Infinity}
+              wrapper="span"
+              className="typed-text text-primary"
+              cursor
+            />
           </h1>
 
           {/* Description */}
           <p className="hero-animate max-w-3xl mx-auto text-sm sm:text-lg text-white/75 leading-relaxed">
-            A Government Super Grade licensed contractor delivering
-            statutory-compliant HT & LT electrical works for departments, PSUs,
-            hospitals, and critical public infrastructure across Karnataka.
+            A Government{" "}
+            <strong className="text-xl text-primary"> Super Grade </strong>{" "}
+            licensed contractor delivering statutory-compliant HT & LT
+            electrical works for departments, PSUs, hospitals, and critical
+            public infrastructure across Karnataka.
           </p>
 
-          {/* Counters (DO NOT TOUCH CORE FUNCTIONALITY) */}
+          {/* Counters */}
           <div className="hero-animate grid grid-cols-3 gap-6 sm:gap-10 max-w-3xl mx-auto">
             {COUNTERS.map((item) => (
               <div
@@ -137,30 +211,21 @@ export function Hero() {
               Trusted vendors
             </p>
 
-            <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm py-6 sm:py-8">
-              <div
-                className="grid items-center justify-items-center gap-y-6 gap-x-8 max-w-5xl mx-auto"
-                style={{
-                  gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))",
-                }}
-              >
-                {VENDORS.map((vendor) => (
-                  <div
-                    key={vendor.id}
-                    className="opacity-80 hover:opacity-100 transition-opacity"
-                  >
-                    <div className="relative h-14 w-28 sm:h-20 sm:w-36">
-                      <Image
-                        src={vendor.src}
-                        alt={vendor.name}
-                        fill
-                        className="object-contain"
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <LogoLoop
+              logos={VENDORS.map((v) => ({
+                src: v.src,
+                alt: v.name,
+              }))}
+              speed={80}
+              direction="left"
+              logoHeight={80}
+              gap={56}
+              pauseOnHover
+              scaleOnHover
+              fadeOut
+              fadeOutColor="transparent"
+              ariaLabel="Trusted vendors"
+            />
           </div>
         </div>
       </div>

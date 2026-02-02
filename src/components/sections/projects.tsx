@@ -11,8 +11,8 @@ import { projects } from "@/data/projects";
 gsap.registerPlugin(ScrollTrigger);
 
 /* ================= PROJECT DATA ================= */
-const IMAGE_DURATION = 5000;
-const PROJECTS_PER_PAGE = 4;
+const IMAGE_DURATION = 2000;
+const PROJECTS_PER_PAGE = 6;
 const PAGE_DURATION = 15000;
 
 /* ================= COMPONENT ================= */
@@ -52,8 +52,6 @@ export function Projects() {
     if (!activeProject) return;
 
     const scrollY = window.scrollY;
-
-    // Lock scroll safely (App Router compatible)
     document.documentElement.style.overflow = "hidden";
 
     return () => {
@@ -138,7 +136,6 @@ export function Projects() {
   }, [activeIndex]);
 
   useEffect(() => {
-    // 🚫 If modal is open, DO NOT autoplay pages
     if (activeProject) {
       pageTimelineRef.current?.kill();
       return;
@@ -214,7 +211,6 @@ export function Projects() {
 
   return (
     <>
-      {/* ================= GRID ================= */}
       <section
         id="projects"
         ref={container}
@@ -233,7 +229,7 @@ export function Projects() {
               execution discipline.
             </p>
           </div>
-          {/* GRID PAGINATION — RESPONSIVE */}
+
           {showPagination && (
             <div className="flex justify-end">
               <div className="flex items-center gap-2 sm:gap-3">
@@ -247,14 +243,7 @@ export function Projects() {
                       pageTimelineRef.current?.kill();
                       setPageIndex(i);
                     }}
-                    className="
-            relative
-            flex items-center justify-center
-            text-foreground
-            h-8 w-8
-            sm:h-9 sm:w-9
-            md:h-10 md:w-10
-          "
+                    className="relative flex items-center justify-center h-10 w-10"
                   >
                     <svg
                       className="absolute inset-0"
@@ -286,7 +275,7 @@ export function Projects() {
                       )}
                     </svg>
 
-                    <span className="relative z-10 text-xs sm:text-sm font-semibold">
+                    <span className="relative z-10 text-sm font-semibold">
                       {i + 1}
                     </span>
                   </button>
@@ -295,7 +284,10 @@ export function Projects() {
             </div>
           )}
 
-          <div ref={gridRef} className="grid gap-8 md:grid-cols-2">
+          <div
+            ref={gridRef}
+            className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          >
             {pagedProjects.map((project) => (
               <button
                 type="button"
@@ -316,9 +308,8 @@ export function Projects() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
                 </div>
 
-                {/* CTA */}
                 <div className="pointer-events-none absolute top-4 right-4 md:inset-0 flex items-start justify-end md:items-center md:justify-center opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
-                  <span className="px-4 py-1.5 bg-white text-black text-xs md:text-sm font-semibold rounded-full shadow-lg">
+                  <span className="px-4 py-1.5 bg-background text-foreground border border-border text-xs md:text-sm font-semibold rounded-full shadow-lg">
                     <span className="md:hidden">Tap to know more</span>
                     <span className="hidden md:inline">Click to know more</span>
                   </span>
@@ -338,12 +329,11 @@ export function Projects() {
         </div>
       </section>
 
-      {/* ================= MODAL ================= */}
       {activeProject && (
-        <div className="fixed inset-0 z-[100] bg-black/90 overflow-y-auto">
+        <div className="fixed inset-0 z-[100] bg-background/95 backdrop-blur-md overflow-y-auto">
           <button
             onClick={() => setActiveProject(null)}
-            className="absolute top-4 right-4 md:top-6 md:right-6 text-white/70 hover:text-white"
+            className="absolute top-4 right-4 md:top-6 md:right-6 text-muted-foreground hover:text-foreground"
           >
             <X className="h-6 w-6" />
           </button>
@@ -375,14 +365,13 @@ export function Projects() {
                   className="absolute inset-0 object-cover image-next"
                 />
 
-                {/* PROGRESS RING */}
                 <div className="absolute top-4 right-4">
                   <svg width="44" height="44">
                     <circle
                       cx="22"
                       cy="22"
                       r="18"
-                      stroke="rgba(255,255,255,0.25)"
+                      stroke="hsl(var(--muted-foreground) / 0.35)"
                       strokeWidth="3"
                       fill="none"
                     />
@@ -391,7 +380,7 @@ export function Projects() {
                       cx="22"
                       cy="22"
                       r="18"
-                      stroke="white"
+                      stroke="hsl(var(--foreground))"
                       strokeWidth="3"
                       fill="none"
                       strokeLinecap="round"
@@ -400,31 +389,29 @@ export function Projects() {
                   </svg>
                 </div>
 
-                <div className="absolute bottom-4 inset-x-0 flex justify-center px-4 pointer-events-auto">
-                  <div className="w-full max-w-[520px] overflow-hidden">
-                    <div className="flex items-center justify-center gap-1">
-                      {activeProject.images.map((_, i) => {
-                        const dotWidth = getIndicatorWidth(
-                          activeProject.images.length
-                        );
+                <div className="absolute bottom-4 inset-x-0 flex justify-center px-4">
+                  <div className="flex items-center gap-1">
+                    {activeProject.images.map((_, i) => {
+                      const dotWidth = getIndicatorWidth(
+                        activeProject.images.length
+                      );
 
-                        return (
-                          <button
-                            key={i}
-                            onClick={() => {
-                              directionRef.current = i > activeIndex ? 1 : -1;
-                              setActiveIndex(i);
-                            }}
-                            style={{ width: dotWidth }}
-                            className={`h-1.5 rounded-full transition-all duration-300 ${
-                              i === activeIndex
-                                ? "bg-white"
-                                : "bg-white/30 hover:bg-white/50"
-                            }`}
-                          />
-                        );
-                      })}
-                    </div>
+                      return (
+                        <button
+                          key={i}
+                          onClick={() => {
+                            directionRef.current = i > activeIndex ? 1 : -1;
+                            setActiveIndex(i);
+                          }}
+                          style={{ width: dotWidth }}
+                          className={`h-1.5 rounded-full transition-all ${
+                            i === activeIndex
+                              ? "bg-foreground"
+                              : "bg-muted-foreground/40"
+                          }`}
+                        />
+                      );
+                    })}
                   </div>
                 </div>
 
@@ -437,7 +424,7 @@ export function Projects() {
                           i === 0 ? activeProject.images.length - 1 : i - 1
                         );
                       }}
-                      className="absolute left-3 md:left-4 top-1/2 -translate-y-1/2 text-white"
+                      className="absolute left-4 top-1/2 -translate-y-1/2 text-foreground"
                     >
                       <ChevronLeft className="h-6 w-6" />
                     </button>
@@ -449,7 +436,7 @@ export function Projects() {
                           i === activeProject.images.length - 1 ? 0 : i + 1
                         );
                       }}
-                      className="absolute right-3 md:right-4 top-1/2 -translate-y-1/2 text-white"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-foreground"
                     >
                       <ChevronRight className="h-6 w-6" />
                     </button>
@@ -457,14 +444,14 @@ export function Projects() {
                 )}
               </div>
 
-              <div className="text-white space-y-6 md:space-y-8 max-w-xl">
+              <div className="text-foreground space-y-6 max-w-xl">
                 <span className="text-primary text-sm uppercase tracking-wide">
                   {activeProject.location}
                 </span>
-                <h3 className="text-2xl md:text-4xl font-bold leading-tight">
+                <h3 className="text-2xl md:text-4xl font-bold">
                   {activeProject.title}
                 </h3>
-                <p className="text-base md:text-lg text-white/80 leading-relaxed">
+                <p className="text-muted-foreground text-lg leading-relaxed">
                   {activeProject.description}
                 </p>
               </div>

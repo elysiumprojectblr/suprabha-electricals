@@ -17,7 +17,7 @@ export default function Home() {
         <Hero />
         <About />
         <Services />
-        <TimelinePage />
+        {/* <TimelinePage /> */}
         <Projects />
         <Testimonials />
         <Contact />

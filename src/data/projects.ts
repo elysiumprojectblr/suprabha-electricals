@@ -41,41 +41,6 @@ export const projects = [
     ],
   },
   {
-    id: "Komul",
-    title: "Komul Kolar",
-    location: "Kolar",
-    description:
-      "HT/LT electrical works, internal wiring, panel installations, and coordination with statutory authorities for a new academic block.",
-    images: [
-      "/projects/komul-kolar/1.jpeg",
-      "/projects/komul-kolar/2.jpeg",
-      "/projects/komul-kolar/3.jpeg",
-      "/projects/komul-kolar/4.jpeg",
-      "/projects/komul-kolar/5.jpeg",
-      "/projects/komul-kolar/6.jpeg",
-      "/projects/komul-kolar/7.jpeg",
-      "/projects/komul-kolar/8.jpeg",
-      "/projects/komul-kolar/9.jpeg",
-      "/projects/komul-kolar/10.jpeg",
-      "/projects/komul-kolar/11.jpeg",
-    ],
-  },
-  {
-    id: "JNV Chikamangaluru",
-    title: "JNV Chikamangaluru",
-    location: "Chikamangaluru",
-    description:
-      "Design and execution of electrical systems for auditoriums including lighting, power distribution, control panels, and safety systems.",
-    images: [
-      "/projects/jnv-chkmglr/1.jpeg",
-      "/projects/jnv-chkmglr/2.jpeg",
-      "/projects/jnv-chkmglr/3.jpeg",
-      "/projects/jnv-chkmglr/4.jpeg",
-      "/projects/jnv-chkmglr/5.jpeg",
-      "/projects/jnv-chkmglr/6.jpeg",
-    ],
-  },
-  {
     id: "BSF",
     title: "Border Security Force",
     location: "Bengaluru",
@@ -124,6 +89,79 @@ export const projects = [
     ],
   },
   {
+    id: "NICU-St-Marthas",
+    title: "NICU – St. Martha’s Hospital",
+    location: "Bengaluru",
+    description:
+      "Electrical infrastructure works including power distribution, specialized medical-grade wiring, panels, and statutory compliance for neonatal intensive care units.",
+    images: [
+      "/projects/nicu-st-marthas/1.jpeg",
+      "/projects/nicu-st-marthas/2.jpeg",
+      "/projects/nicu-st-marthas/3.jpeg",
+      "/projects/nicu-st-marthas/4.jpeg",
+      "/projects/nicu-st-marthas/5.jpeg",
+      "/projects/nicu-st-marthas/6.jpeg",
+      "/projects/nicu-st-marthas/7.jpeg",
+      "/projects/nicu-st-marthas/8.jpeg",
+      "/projects/nicu-st-marthas/9.jpeg",
+      "/projects/nicu-st-marthas/10.jpeg",
+      "/projects/nicu-st-marthas/11.jpeg",
+      "/projects/nicu-st-marthas/12.jpeg",
+      "/projects/nicu-st-marthas/13.jpeg",
+    ],
+  },
+  {
+    id: "Kolar-KMF-Mysore",
+    title: "KMF Electrical Works – Kolar & Mysore",
+    location: "Kolar / Mysore",
+    description:
+      "HT & LT electrical infrastructure works including power distribution, panels, cabling, earthing, and statutory compliance for KMF facilities.",
+    images: [
+      "/projects/kolar-kmf-mysore/1.jpeg",
+      "/projects/kolar-kmf-mysore/2.jpeg",
+      "/projects/kolar-kmf-mysore/3.jpeg",
+      "/projects/kolar-kmf-mysore/4.jpeg",
+      "/projects/kolar-kmf-mysore/5.jpeg",
+      "/projects/kolar-kmf-mysore/6.jpeg",
+    ],
+  },
+  {
+    id: "Komul",
+    title: "Komul Kolar",
+    location: "Kolar",
+    description:
+      "HT/LT electrical works, internal wiring, panel installations, and coordination with statutory authorities for a new academic block.",
+    images: [
+      "/projects/komul-kolar/1.jpeg",
+      "/projects/komul-kolar/2.jpeg",
+      "/projects/komul-kolar/3.jpeg",
+      "/projects/komul-kolar/4.jpeg",
+      "/projects/komul-kolar/5.jpeg",
+      "/projects/komul-kolar/6.jpeg",
+      "/projects/komul-kolar/7.jpeg",
+      "/projects/komul-kolar/8.jpeg",
+      "/projects/komul-kolar/9.jpeg",
+      "/projects/komul-kolar/10.jpeg",
+      "/projects/komul-kolar/11.jpeg",
+    ],
+  },
+  {
+    id: "JNV Chikamangaluru",
+    title: "JNV Chikamangaluru",
+    location: "Chikamangaluru",
+    description:
+      "Design and execution of electrical systems for auditoriums including lighting, power distribution, control panels, and safety systems.",
+    images: [
+      "/projects/jnv-chkmglr/1.jpeg",
+      "/projects/jnv-chkmglr/2.jpeg",
+      "/projects/jnv-chkmglr/3.jpeg",
+      "/projects/jnv-chkmglr/4.jpeg",
+      "/projects/jnv-chkmglr/5.jpeg",
+      "/projects/jnv-chkmglr/6.jpeg",
+    ],
+  },
+
+  {
     id: "Chilling-Arsikere",
     title: "Chilling Plant – Arsikere",
     location: "Arsikere",
@@ -164,28 +202,7 @@ export const projects = [
       "/projects/nia/3.jpeg",
     ],
   },
-  {
-    id: "NICU-St-Marthas",
-    title: "NICU – St. Martha’s Hospital",
-    location: "Bengaluru",
-    description:
-      "Electrical infrastructure works including power distribution, specialized medical-grade wiring, panels, and statutory compliance for neonatal intensive care units.",
-    images: [
-      "/projects/nicu-st-marthas/1.jpeg",
-      "/projects/nicu-st-marthas/2.jpeg",
-      "/projects/nicu-st-marthas/3.jpeg",
-      "/projects/nicu-st-marthas/4.jpeg",
-      "/projects/nicu-st-marthas/5.jpeg",
-      "/projects/nicu-st-marthas/6.jpeg",
-      "/projects/nicu-st-marthas/7.jpeg",
-      "/projects/nicu-st-marthas/8.jpeg",
-      "/projects/nicu-st-marthas/9.jpeg",
-      "/projects/nicu-st-marthas/10.jpeg",
-      "/projects/nicu-st-marthas/11.jpeg",
-      "/projects/nicu-st-marthas/12.jpeg",
-      "/projects/nicu-st-marthas/13.jpeg",
-    ],
-  },
+
   {
     id: "Transformer-Hassan",
     title: "Transformer Installation – Hassan",
@@ -200,21 +217,7 @@ export const projects = [
       "/projects/transformer-hassan/5.jpeg",
     ],
   },
-  {
-    id: "Kolar-KMF-Mysore",
-    title: "KMF Electrical Works – Kolar & Mysore",
-    location: "Kolar / Mysore",
-    description:
-      "HT & LT electrical infrastructure works including power distribution, panels, cabling, earthing, and statutory compliance for KMF facilities.",
-    images: [
-      "/projects/kolar-kmf-mysore/1.jpeg",
-      "/projects/kolar-kmf-mysore/2.jpeg",
-      "/projects/kolar-kmf-mysore/3.jpeg",
-      "/projects/kolar-kmf-mysore/4.jpeg",
-      "/projects/kolar-kmf-mysore/5.jpeg",
-      "/projects/kolar-kmf-mysore/6.jpeg",
-    ],
-  },
+
   {
     id: "Pune",
     title: "Pune Electrical Infrastructure Project",
