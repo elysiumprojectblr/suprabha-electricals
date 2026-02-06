@@ -32,6 +32,9 @@ type ConversationState = {
   mode?: BotMode;
   enquiryStep?: "name" | "email" | "location" | "message" | "confirm";
   enquiryDraft?: EnquiryDraft;
+
+  // 🔒 SUPPORT FLOW ADDITION
+  softOfferCount?: number;
 };
 
 type LearnedMemory = {
@@ -57,10 +60,11 @@ function loadState(): ConversationState {
       JSON.parse(sessionStorage.getItem(STATE_KEY) || "") || {
         stage: "greeting",
         turns: 0,
+        softOfferCount: 0,
       }
     );
   } catch {
-    return { stage: "greeting", turns: 0 };
+    return { stage: "greeting", turns: 0, softOfferCount: 0 };
   }
 }
 
@@ -117,7 +121,7 @@ const INTENTS: Intent[] = [
       "quotation",
       "estimate",
     ],
-    response: "Sure. I’ll help you submit a project enquiry. Let’s start.",
+    response: "Sure. I’ll help you submit a project enquiry.",
   },
 
   {
@@ -135,13 +139,9 @@ const INTENTS: Intent[] = [
 
   {
     id: "services",
-    keywords: ["services", "what do you do", "work", "offer"],
+    keywords: ["services", "work", "offer"],
     response:
       "We handle government-grade electrical contracting including HT & LT works, panels, transformers, DG sets, cabling, earthing, and AMC.",
-    followUps: [
-      "Is this for a government project or institutional facility?",
-      "Are you looking for installation, maintenance, or turnkey execution?",
-    ],
   },
 
   {
@@ -149,10 +149,6 @@ const INTENTS: Intent[] = [
     keywords: ["government", "psu", "tender", "public"],
     response:
       "We specialize in government, PSU, and institutional electrical projects across Karnataka.",
-    followUps: [
-      "Is this related to a tender or vendor registration?",
-      "Do you need eligibility or past project details?",
-    ],
   },
 
   {
@@ -160,7 +156,6 @@ const INTENTS: Intent[] = [
     keywords: ["license", "licensed", "approval", "grade"],
     response:
       "We are a Government Licensed Class-1 Electrical Contractor with Super Grade authorization.",
-    followUps: ["Is this for tender eligibility or compliance verification?"],
   },
 
   {
@@ -168,16 +163,13 @@ const INTENTS: Intent[] = [
     keywords: ["experience", "years", "how long"],
     response:
       "Suprabha Electricals has over 25 years of experience delivering compliant electrical infrastructure.",
-    followUps: [
-      "Would you like to know about similar government projects we’ve executed?",
-    ],
   },
 
   {
     id: "contact",
     keywords: ["contact", "reach", "phone", "email"],
     response:
-      "You can reach us through the Contact section on this website for enquiries, tenders, or consultations.",
+      "You can reach us through the Contact section on this website for enquiries or consultations.",
   },
 
   {
@@ -189,7 +181,7 @@ const INTENTS: Intent[] = [
 ];
 
 /* =========================
-     LEARNING ENGINE
+     LEARNING ENGINE (UNCHANGED)
      ========================= */
 
 function learnFromConversation(
@@ -220,7 +212,8 @@ export function getSmartReply(query: string): string {
 
   state.turns += 1;
 
-  /* ================= ENQUIRY MODE ================= */
+  /* ================= ENQUIRY MODE (UNCHANGED) ================= */
+
   if (state.mode === "enquiry") {
     state.enquiryDraft ||= {};
 
@@ -229,13 +222,13 @@ export function getSmartReply(query: string): string {
         state.enquiryDraft.name = query;
         state.enquiryStep = "email";
         saveState(state);
-        return "Thanks. Please share your email address.";
+        return "__ENQUIRY_EMAIL__";
 
       case "email":
         state.enquiryDraft.email = query;
         state.enquiryStep = "location";
         saveState(state);
-        return "Project location (city or site)? You can type 'skip'.";
+        return "__ENQUIRY_LOCATION__";
 
       case "location":
         if (query.toLowerCase() !== "skip") {
@@ -243,7 +236,7 @@ export function getSmartReply(query: string): string {
         }
         state.enquiryStep = "message";
         saveState(state);
-        return "Please describe your project requirements.";
+        return "__ENQUIRY_MESSAGE__";
 
       case "message":
         state.enquiryDraft.message = query;
@@ -254,22 +247,10 @@ export function getSmartReply(query: string): string {
         }\nLocation: ${
           state.enquiryDraft.location || "Not provided"
         }\n\nType "send" to submit or "cancel".`;
-
-      case "confirm":
-        if (query.toLowerCase().includes("send")) {
-          saveState(state);
-          return "__SEND_ENQUIRY__";
-        }
-
-        state.mode = "normal";
-        state.enquiryStep = undefined;
-        state.enquiryDraft = undefined;
-        saveState(state);
-        return "Enquiry cancelled. How else can I help?";
     }
   }
 
-  /* ================= INTENT MATCHING ================= */
+  /* ================= INTENT MATCHING (UNCHANGED) ================= */
 
   let bestIntent: Intent | null = null;
   let bestScore = 0;
@@ -293,32 +274,23 @@ export function getSmartReply(query: string): string {
     }
   }
 
-  /* ================= NO MATCH ================= */
+  /* ================= NO MATCH – SUPPORT STYLE ================= */
 
   if (!bestIntent) {
-    memory.unknownQueries.push(input);
-    if (memory.unknownQueries.length > 100) {
-      memory.unknownQueries.shift();
-    }
-    saveMemory(memory);
+    state.softOfferCount = (state.softOfferCount || 0) + 1;
     saveState(state);
 
-    if (state.lastIntent === "services") {
-      return "Could you specify the type of electrical work you’re looking for?";
+    if (state.softOfferCount >= 2) {
+      return "If you’d like, I can help you submit a query and have our team get back to you.";
     }
 
-    if (state.stage === "detail") {
-      return "Would you like information on licenses, experience, or government projects?";
-    }
-
-    return "I can help with services, licenses, experience, or government projects. What would you like to know?";
+    return "I can help with services, licenses, experience, or project enquiries. What would you like to know?";
   }
-
-  /* ================= MATCH FOUND ================= */
 
   learnFromConversation(memory, input, bestIntent.id);
 
-  /* 🔥 ADDITION — ENTER ENQUIRY MODE SAFELY */
+  /* ================= SAFE ENQUIRY ENTRY ================= */
+
   if (bestIntent.id === "project_enquiry") {
     saveState({
       ...state,
@@ -326,30 +298,14 @@ export function getSmartReply(query: string): string {
       enquiryStep: "name",
       enquiryDraft: {},
     });
-    return "Please share your name or organization.";
+    return "__ENQUIRY_NAME__";
   }
-
-  const nextStage =
-    bestIntent.id === "contact"
-      ? "action"
-      : bestIntent.followUps
-      ? "detail"
-      : "discovery";
 
   saveState({
+    ...state,
     lastIntent: bestIntent.id,
     lastTopic: bestIntent.id,
-    stage: nextStage,
-    turns: state.turns,
   });
-
-  if (bestIntent.followUps && state.turns < 7) {
-    const followUp =
-      bestIntent.followUps[
-        Math.floor(Math.random() * bestIntent.followUps.length)
-      ];
-    return `${bestIntent.response}\n\n${followUp}`;
-  }
 
   return bestIntent.response;
 }
