@@ -318,12 +318,35 @@ const LogoLoop = memo(
                 }
 
                 const img = (
-                  <img
-                    src={item.src}
-                    alt={item.alt ?? ""}
-                    title={item.title}
-                    draggable={false}
-                  />
+                  <div className="relative group flex items-center justify-center">
+                    <img
+                      src={item.src}
+                      alt={item.alt ?? ""}
+                      draggable={false}
+                      className="pointer-events-none"
+                    />
+
+                    {(item.alt || item.title) && (
+                      <span
+                        className="
+                        absolute -top-12 left-1/2 -translate-x-1/2
+                        whitespace-nowrap
+                        rounded-lg
+                        bg-black/85 text-white
+                        px-4 py-2
+                        text-sm font-semibold tracking-wide
+                        opacity-0 group-hover:opacity-100
+                        transition-all duration-200 ease-out
+                        backdrop-blur-md
+                        pointer-events-none
+                        z-50
+                        group-hover:-translate-y-1
+                      "
+                      >
+                        {item.alt || item.title}
+                      </span>
+                    )}
+                  </div>
                 );
 
                 return (
