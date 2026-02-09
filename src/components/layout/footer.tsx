@@ -59,11 +59,16 @@ export function Footer() {
 
             <span className="flex items-center gap-1">
               <span className="text-muted-foreground">
-                Designed and Developed By:
+                Designed and Developed By
               </span>
-              <span className="font-medium text-foreground">
-                Shreesha Venkatram · Chiranth Iyengar
-              </span>
+              <Link
+                href="https://www.the-elysium-project.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-foreground hover:underline underline-offset-4 transition"
+              >
+                The Elysium Project
+              </Link>
             </span>
 
             <span className="flex items-center gap-1">
