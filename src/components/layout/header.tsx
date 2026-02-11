@@ -105,8 +105,9 @@ export function Header() {
             ref={brandBarRef}
             href="#home"
             className="flex items-center gap-3 rounded-full
-                 border bg-background/80 backdrop-blur-md
-                 px-6 py-2 shadow-md justify-self-center"
+            border bg-background/80 backdrop-blur-md
+            px-6 py-2 shadow-md
+            justify-self-start md:justify-self-center"
           >
             <Image
               src="/logo.png"
@@ -161,17 +162,6 @@ export function Header() {
                   {link.label}
                 </Link>
               ))}
-
-              <button
-                onClick={() => {
-                  closeSheet();
-                  window.dispatchEvent(new CustomEvent("open-chatbot"));
-                }}
-                className="flex items-center gap-2 text-lg text-muted-foreground hover:text-foreground"
-              >
-                <MessageCircle className="h-5 w-5" />
-                Help
-              </button>
             </div>
 
             <div className="mt-8 pt-6 border-t flex justify-center">
@@ -182,7 +172,7 @@ export function Header() {
       </div>
 
       {/* -------------------- FLOATING NAV (UNCHANGED) -------------------- */}
-      <div className="hidden md:flex fixed bottom-8 left-1/2 -translate-x-1/2 z-50">
+      <div className="hidden md:flex fixed bottom-8 left-1/2 -translate-x-1/2 z-50 items-center gap-3">
         <nav
           className={cn(
             "flex items-center rounded-full border bg-background/80 backdrop-blur-lg shadow-lg transition-all duration-300 py-2 px-3",
@@ -212,18 +202,6 @@ export function Header() {
               </Link>
             ))}
 
-            <Button
-              variant="ghost"
-              size="sm"
-              className="rounded-full gap-2"
-              onClick={() =>
-                window.dispatchEvent(new CustomEvent("open-chatbot"))
-              }
-            >
-              <MessageCircle className="h-4 w-4" />
-              Help
-            </Button>
-
             <Button asChild size="sm" className="rounded-full font-semibold">
               <Link href="#contact">Get a Quote</Link>
             </Button>
@@ -246,6 +224,28 @@ export function Header() {
             )}
           </Button>
         </nav>
+        <Button
+          variant="outline"
+          size="sm"
+          className="rounded-full backdrop-blur bg-background/80 shadow-lg
+             flex items-center gap-2 px-4"
+          onClick={() => window.dispatchEvent(new CustomEvent("open-chatbot"))}
+        >
+          <MessageCircle className="h-4 w-4" />
+          Help
+        </Button>
+      </div>
+      <div className="md:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
+        <Button
+          variant="outline"
+          size="sm"
+          className="rounded-full backdrop-blur bg-background/80 shadow-lg
+               flex items-center gap-2 px-5"
+          onClick={() => window.dispatchEvent(new CustomEvent("open-chatbot"))}
+        >
+          <MessageCircle className="h-4 w-4" />
+          Help
+        </Button>
       </div>
     </>
   );
