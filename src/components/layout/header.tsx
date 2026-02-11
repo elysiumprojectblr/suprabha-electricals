@@ -95,7 +95,7 @@ export function Header() {
   return (
     <>
       {/* ==================== TOP OPTICAL ALIGNMENT RAIL ==================== */}
-      <header className="fixed top-4 inset-x-0 z-50 px-6">
+      <header className="hidden md:block fixed top-4 inset-x-0 z-50 px-6">
         <div className="grid grid-cols-[1fr_auto_1fr] items-center">
           {/* LEFT SPACER (balances ThemeToggle width) */}
           <div />
@@ -128,47 +128,74 @@ export function Header() {
         </div>
       </header>
 
-      {/* -------------------- MOBILE MENU -------------------- */}
-      <div className="md:hidden fixed top-4 right-4 z-50">
-        <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
-          <SheetTrigger asChild>
-            <Button
-              variant="outline"
-              size="icon"
-              className="rounded-full backdrop-blur bg-background/80"
-            >
-              <Menu className="h-5 w-5" />
-            </Button>
-          </SheetTrigger>
+      {/* -------------------- MOBILE FLOATING BRAND BAR -------------------- */}
+      <div className="md:hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md">
+        <div
+          className="grid grid-cols-[auto_1fr_auto] items-center
+                rounded-full border bg-background/80 backdrop-blur-md
+                px-4 py-2 shadow-md"
+        >
+          {/* LEFT: LOGO + TEXT */}
+          {/* LEFT: LOGO */}
+          <div className="flex items-center">
+            <Image
+              src="/logo.png"
+              alt="Suprabha Electricals"
+              width={30}
+              height={30}
+              priority
+            />
+          </div>
 
-          <SheetContent side="bottom">
-            <SheetHeader>
-              <SheetTitle>Menu</SheetTitle>
-            </SheetHeader>
+          {/* CENTER: TEXT */}
+          <Link
+            href="#home"
+            className="text-sm font-semibold text-center whitespace-nowrap"
+          >
+            Suprabha Electricals
+          </Link>
 
-            <div className="mt-6 space-y-5">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={closeSheet}
-                  className={cn(
-                    "block text-lg font-medium transition-colors",
-                    activeSection === link.href.replace("#", "")
-                      ? "text-primary"
-                      : "text-muted-foreground hover:text-foreground"
-                  )}
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </div>
+          {/* RIGHT: MENU */}
+          <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
+            <SheetTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="rounded-full justify-self-end"
+              >
+                <Menu className="h-5 w-5" />
+              </Button>
+            </SheetTrigger>
 
-            <div className="mt-8 pt-6 border-t flex justify-center">
-              <ThemeToggle />
-            </div>
-          </SheetContent>
-        </Sheet>
+            <SheetContent side="bottom">
+              <SheetHeader>
+                <SheetTitle>Menu</SheetTitle>
+              </SheetHeader>
+
+              <div className="mt-6 space-y-5">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={closeSheet}
+                    className={cn(
+                      "block text-lg font-medium transition-colors",
+                      activeSection === link.href.replace("#", "")
+                        ? "text-primary"
+                        : "text-muted-foreground hover:text-foreground"
+                    )}
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+
+              <div className="mt-8 pt-6 border-t flex justify-center">
+                <ThemeToggle />
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
       </div>
 
       {/* -------------------- FLOATING NAV (UNCHANGED) -------------------- */}
