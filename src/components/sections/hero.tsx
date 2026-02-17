@@ -208,7 +208,7 @@ export function Hero() {
           {/* Vendors */}
           <div className="hero-animate pt-8 sm:pt-12">
             <p className="mb-4 text-[10px] sm:text-xs uppercase tracking-wide text-white/50">
-              Trusted vendors
+              Trusted Clients
             </p>
 
             <LogoLoop
