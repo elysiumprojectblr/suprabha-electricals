@@ -6,7 +6,7 @@
 - Service Showcase: Interactive gallery displaying Suprabha Electricals' wide array of government electrical projects, focusing on the Karnataka region in India.
 - Testimonials Section: Dedicated space to highlight client testimonials, building trust and credibility with prospective customers.
 - AI Chatbot Integration: AI chatbot that can answer FAQs related to Suprabha Electricals’ services, working hours, contact information, and project history. The chatbot uses a tool to decide when to incorporate information from the business’ project portfolio in its response.
-- Contact Form: Integrated contact form linked to suprabhaele@gmail.com.
+- Contact Form: Integrated contact form linked to contact@suprabha-electricals.in.
 - Project Display: Dedicated section showing all the government projects focused on Karnataka, India customers with pictures.
 - Responsive Design: Ensure website responsiveness across various screen sizes (desktop, tablet, mobile) for optimal user experience.
 
