@@ -31,9 +31,9 @@ const CONTACT_INFO = [
   },
   {
     label: "Email",
-    value: "suprabhaele@gmail.com",
+    value: "contact@suprabha-electricals.in",
     icon: Mail,
-    href: "mailto:suprabhaele@gmail.com",
+    href: "mailto:contact@suprabha-electricals.in",
   },
   {
     label: "Working Hours",
