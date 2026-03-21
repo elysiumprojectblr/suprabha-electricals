@@ -132,9 +132,16 @@ const INTENTS: Intent[] = [
 
   {
     id: "identity",
-    keywords: ["who are you", "what is this", "what do you do"],
+    keywords: [
+      "about",
+      "company",
+      "suprabha",
+      "identity",
+      "who are you",
+      "what is this",
+    ],
     response:
-      "I’m the virtual assistant for Suprabha Electricals. I help with services, licenses, experience, and government projects.",
+      "Suprabha Electricals is a Bangalore-based electrical contracting firm specializing in government, PSU, and institutional projects.\n\nWe execute HT & LT works, substations, transformers, cabling, and large-scale electrical infrastructure projects across Karnataka.\n\nWith over 25 years of experience, we focus on quality, compliance, and timely delivery for technically demanding government works.",
   },
 
   {

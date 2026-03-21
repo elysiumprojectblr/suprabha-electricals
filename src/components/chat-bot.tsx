@@ -185,7 +185,7 @@ export default function ChatBot() {
               <Button
                 size="sm"
                 disabled={isInEnquiryFlow || isExpired}
-                onClick={() => runEngine("identity")}
+                onClick={() => runEngine("about")}
               >
                 About
               </Button>
