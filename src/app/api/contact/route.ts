@@ -12,9 +12,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const safeMessage = message
-      .replace(/</g, "&lt;")
-      .replace(/\n/g, "<br/>");
+    const safeMessage = message.replace(/</g, "&lt;").replace(/\n/g, "<br/>");
 
     const transporter = nodemailer.createTransport({
       host: "smtp.hostinger.com",
@@ -30,27 +28,7 @@ export async function POST(req: Request) {
     });
 
     await transporter.verify();
-    console.log("SMTP connected");
 
-    // 📩 Email to you
-    await transporter.sendMail({
-      from: `"Website Enquiry" <${process.env.SMTP_USER}>`,
-      to: process.env.CONTACT_RECEIVER,
-      bcc: "suprabhaele@gmail.com",
-      replyTo: email,
-      subject: "New Project Enquiry – Suprabha Electricals",
-      html: `
-        <h2>New Project Enquiry</h2>
-        <p><strong>Name / Organization:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Project Location:</strong> ${location || "Not provided"}</p>
-        <hr />
-        <p><strong>Project Details:</strong></p>
-        <p>${safeMessage}</p>
-      `,
-    });
-
-    // 📤 Auto-reply to user
     const autoReplyTemplate = `
 <div>
   <div><br></div>
@@ -126,15 +104,21 @@ export async function POST(req: Request) {
 `;
 
     await transporter.sendMail({
+      from: `"Website Enquiry" <${process.env.SMTP_USER}>`,
+      to: [process.env.CONTACT_RECEIVER, "suprabhaele@gmail.com"],
+      replyTo: email,
+      subject: "New Project Enquiry – Suprabha Electricals",
+      html: autoReplyTemplate,
+    });
+
+    await transporter.sendMail({
       from: `"Suprabha Electricals" <${process.env.SMTP_USER}>`,
       to: email,
-      bcc: "suprabhaele@gmail.com",
       subject: "We’ve received your enquiry",
       html: autoReplyTemplate,
     });
 
     return NextResponse.json({ success: true });
-
   } catch (error: any) {
     console.error("❌ Email error:", error);
 
