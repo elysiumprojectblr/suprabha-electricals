@@ -8,6 +8,8 @@ import {
   AlertTriangle,
   ArrowRight,
   Loader2,
+  CheckCircle2,
+  AlertCircle,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -231,14 +233,24 @@ export function Contact() {
 
                   {submitState === "loading" && (
                     <>
-                      Sending
                       <Loader2 className="h-4 w-4 animate-spin" />
+                      Sending
                     </>
                   )}
 
-                  {submitState === "success" && <>Request Sent ✓</>}
+                  {submitState === "success" && (
+                    <>
+                      <CheckCircle2 className="h-4 w-4" />
+                      Request Sent
+                    </>
+                  )}
 
-                  {submitState === "error" && <>Request Failed ✕</>}
+                  {submitState === "error" && (
+                    <>
+                      <AlertCircle className="h-4 w-4" />
+                      Request Failed
+                    </>
+                  )}
                 </Button>
               </form>
             </CardContent>

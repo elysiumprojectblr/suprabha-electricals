@@ -72,7 +72,7 @@ export async function POST(req: Request) {
 
           <p>
             Regards,<br/>
-            <b>Suprabha Electricals Team</b>
+            <b>Suprabha Electricals</b>
           </p>
 
         </td>

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
+import { Loader2, CheckCircle2, AlertCircle, Send } from "lucide-react";
 
 type Status = "idle" | "sending" | "success" | "error";
 
@@ -18,11 +19,13 @@ export function ContactMessageForm() {
     setStatus("sending");
 
     const form = e.currentTarget;
+
     const payload = {
-      name: form.name.valueOf,
-      email: form.email.value,
-      location: form.location.value,
-      message: form.message.value,
+      name: (form.elements.namedItem("name") as HTMLInputElement).value,
+      email: (form.elements.namedItem("email") as HTMLInputElement).value,
+      location: (form.elements.namedItem("location") as HTMLInputElement).value,
+      message: (form.elements.namedItem("message") as HTMLTextAreaElement)
+        .value,
     };
 
     try {
@@ -66,15 +69,38 @@ export function ContactMessageForm() {
         size="lg"
         disabled={status === "sending"}
         className={cn(
-          "w-full transition-all duration-300",
+          "w-full transition-all duration-300 flex items-center justify-center gap-2",
           status === "success" && "bg-green-600 hover:bg-green-600 text-white",
           status === "error" && "bg-destructive hover:bg-destructive text-white"
         )}
       >
-        {status === "idle" && "Send Enquiry"}
-        {status === "sending" && "Sending…"}
-        {status === "success" && "Enquiry Sent ✓"}
-        {status === "error" && "Request Failed – Try Again"}
+        {status === "idle" && (
+          <>
+            <Send className="w-4 h-4" />
+            Send Enquiry
+          </>
+        )}
+
+        {status === "sending" && (
+          <>
+            <Loader2 className="w-4 h-4 animate-spin" />
+            Sending…
+          </>
+        )}
+
+        {status === "success" && (
+          <>
+            <CheckCircle2 className="w-4 h-4" />
+            Enquiry Sent
+          </>
+        )}
+
+        {status === "error" && (
+          <>
+            <AlertCircle className="w-4 h-4" />
+            Request Failed
+          </>
+        )}
       </Button>
     </form>
   );
